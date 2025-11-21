@@ -24,12 +24,17 @@ def play(choice):
     result_label.config(text=result_text)
 
 
+def reset_result():
+    """Clear the result text."""
+    result_label.config(text="Make your move to start the game.")
+
+
 # ---- GUI SETUP ----
 
 # Main window
 window = tk.Tk()
 window.title("Rock Paper Scissors")
-window.geometry("420x260")        # Slightly wider window
+window.geometry("420x300")        # Made slightly taller for new button
 window.resizable(False, False)    # Fixed size (optional)
 
 # Main frame for padding
@@ -85,8 +90,16 @@ result_label = tk.Label(
 )
 result_label.pack(fill="both", expand=True)
 
+# ---- RESET BUTTON ----
+reset_button = tk.Button(
+    main_frame,
+    text="Reset Result",
+    font=("Segoe UI", 11),
+    command=reset_result
+)
+reset_button.pack(pady=(10, 0))
+
 # Start the GUI event loop
 window.mainloop()
-
 
 
