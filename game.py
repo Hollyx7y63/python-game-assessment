@@ -1,24 +1,36 @@
+import tkinter as tk
 import random
 
-choices = ["rock", "paper", "scissors"]
+choices = ["Rock", "Paper", "Scissors"]
 
-while True:
-    player = input("Choose rock, paper, or scissors (or 'quit'): ").lower()
-    if player == "quit":
-        print("Goodbye!")
-        break
-    if player not in choices:
-        print("Invalid choice.")
-        continue
-
+def play(choice):
     computer = random.choice(choices)
-    print("Computer chose:", computer)
+    result_text = f"You chose {choice}, computer chose {computer}. "
 
-    if player == computer:
-        print("It's a draw!\n")
-    elif (player == "rock" and computer == "scissors") or \
-         (player == "paper" and computer == "rock") or \
-         (player == "scissors" and computer == "paper"):
-        print("You win!\n")
+    if choice == computer:
+        result_text += "It's a draw!"
+    elif (choice == "Rock" and computer == "Scissors") or \
+         (choice == "Paper" and computer == "Rock") or \
+         (choice == "Scissors" and computer == "Paper"):
+        result_text += "You win!"
     else:
-        print("You lose!\n")
+        result_text += "You lose!"
+
+    result_label.config(text=result_text)
+
+
+# GUI setup
+window = tk.Tk()
+window.title("Rock Paper Scissors")
+
+label = tk.Label(window, text="Choose your move:")
+label.pack()
+
+for choice in choices:
+    tk.Button(window, text=choice, command=lambda c=choice: play(c)).pack()
+
+result_label = tk.Label(window, text="")
+result_label.pack()
+
+window.mainloop()
+
